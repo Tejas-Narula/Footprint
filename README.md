@@ -18,11 +18,19 @@ Decode your hidden desktop habits. Footprint is a local input telemetry engine f
 
 ---
 
-## Installation
+## Download
+
+Don't want to set up Python? Grab the latest `Footprint.exe` directly from the [Releases](https://github.com/Tejas-Narula/Footprint/releases) page.
+
+---
+
+## Installation (From Source)
+
+> **Requirements:** Windows, Python 3.12+
 
 1. **Clone the repository**
    ```powershell
-   git clone <your-repo-url>
+   git clone https://github.com/Tejas-Narula/Footprint.git
    cd Footprint
    ```
 
@@ -45,6 +53,11 @@ Decode your hidden desktop habits. Footprint is a local input telemetry engine f
 Double-click `start_footprint.vbs`, or run:
 ```powershell
 .\.venv\Scripts\pythonw.exe main.py
+```
+
+For development/debugging (with console output):
+```powershell
+.\.venv\Scripts\python.exe main.py
 ```
 
 - **Open Dashboard:** Double-click the Footprint icon in the system tray (or right-click → **Open Dashboard**).
