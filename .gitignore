@@ -1,0 +1,6 @@
+*.db
+info.py
+.venv/
+venv/
+__pycache__/
+*.pyc
