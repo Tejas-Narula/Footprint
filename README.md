@@ -2,7 +2,7 @@
 
 Decode your hidden desktop habits. Footprint is a local input telemetry engine for Windows that quietly captures every click and keystroke from the system tray—turning raw activity into live analytics and high-resolution screen heatmaps.
 
-> **Privacy First:** Footprint does **not** send, store, or share any information online. All data is stored 100% locally on your machine in a SQLite database (`userData.db`).
+> **Privacy First:** Footprint does **not** send, store, or share any information online. All data is stored 100% locally on your machine in a SQLite database at `%LOCALAPPDATA%\Footprint\userData.db`.
 
 ---
 

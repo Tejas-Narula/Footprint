@@ -11,10 +11,9 @@ from PIL import Image, ImageDraw, ImageTk
 from pynput import keyboard, mouse
 import pystray
 
-from dashboard import DashboardWindow, get_base_dir
+from dashboard import DashboardWindow, get_db_path
 
-BASE_DIR = get_base_dir()
-DB_PATH = BASE_DIR / "userData.db"
+DB_PATH = get_db_path()
 
 BUTTON_NAMES = {
     mouse.Button.left: "left",

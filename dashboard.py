@@ -1,6 +1,8 @@
 import ctypes
 from datetime import datetime, timedelta, timezone
+import os
 from pathlib import Path
+import shutil
 import sqlite3
 import sys
 import tkinter as tk
@@ -17,7 +19,22 @@ def get_base_dir():
         return Path(sys.executable).resolve().parent
     return Path(__file__).resolve().parent
 
-DB_PATH = get_base_dir() / "userData.db"
+def get_db_path():
+    data_dir = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "Footprint"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    db_path = data_dir / "userData.db"
+
+    if not db_path.exists():
+        legacy_db = get_base_dir() / "userData.db"
+        if legacy_db.exists() and legacy_db.resolve() != db_path.resolve():
+            try:
+                shutil.copy2(legacy_db, db_path)
+            except OSError:
+                pass
+
+    return db_path
+
+DB_PATH = get_db_path()
 
 RANGES = {
     "5m":  ("-5 minutes",  "%Y-%m-%d %H:%M", "%H:%M", "Clicks / Min"),
@@ -96,10 +113,10 @@ def gaussian_blur(grid, sigma=3.0):
     return out
 
 class DashboardWindow:
-    def __init__(self, root, hide_on_close=False, db_path=DB_PATH):
+    def __init__(self, root, hide_on_close=False, db_path=None):
         self.root = root
         self.hide_on_close = hide_on_close
-        self.db_path = Path(db_path)
+        self.db_path = Path(db_path) if db_path is not None else get_db_path()
         self.conn = self._init_db()
         self._poll_job = None
         self._closed = False
